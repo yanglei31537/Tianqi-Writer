@@ -1,0 +1,27 @@
+{
+  "name": "openwrite-backend",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/server",
+    "apps/local-runtime"
+  ],
+  "scripts": {
+    "dev": "bun --no-install dev.ts",
+    "dev:local-runtime": "bun --no-install dev.ts --runtime",
+    "test": "cd apps/server && node ../../node_modules/vitest/vitest.mjs run",
+    "test:http": "bun --no-install apps/server/src/test/http-smoke.ts",
+    "check-types": "node node_modules/typescript/bin/tsc -p apps/server --noEmit --tsBuildInfoFile .checks/server.tsbuildinfo && node node_modules/typescript/bin/tsc -p apps/local-runtime --noEmit",
+    "lint": "node node_modules/@biomejs/biome/bin/biome check apps/server/src apps/local-runtime/src"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@biomejs/biome": "2.4.16",
+    "ultracite": "7.8.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8",
+    "@types/node": "25.9.2",
+    "@types/bun": "1.3.14"
+  },
+  "packageManager": "bun@1.3.14"
+}
